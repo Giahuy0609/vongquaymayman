@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="main-title">Vòng Quay May Mắn</h1>
+
+  <!-- Meme GIF + Quote -->
+  <div id="quote-container">
+    <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnE0ZTFvZjZrZTl3ejNvaDNuMG0xcGU3MHB1anJpMDFsaGlpNnViZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/gVsmn4qdyBn1Bra2tN/giphy.gif"
+         alt="Meme GIF" class="quote-gif" />
+    <h3>Quote Hài Vòng Quay</h3>
+    <p id="funny-quote">Đang tải câu hài...</p>
+  </div>
+
+  <!-- Layout chính -->
+  <div class="main-layout">
+    <!-- Bánh xe -->
+    <div class="wheel-section">
+      <canvas id="wheel" width="500" height="500"></canvas>
+      <div class="spin-wrapper">
+        <button id="spinBtn">QUAY</button>
+      </div>
+    </div>
+
+    <!-- Bảng điều khiển -->
+    <div class="container">
+      <div class="header">
+        <span class="tab active">Mục <span class="count">6</span></span>
+        <span class="tab">Các kết quả <span class="count">0</span></span>
+      </div>
+
+      <div class="actions">
+        <button id="shuffleBtn">🔀 Tráo đổi</button>
+        <button id="sortBtn">⇅ Sắp xếp</button>
+      </div>
+
+      <div id="controls">
+        <textarea id="nameList" placeholder="Nhập mỗi tên một dòng...">Huy
+Thảo
+Yến Nhi
+Tú
+Thúy Nhi
+Bảo</textarea><br>
+        <div class="update-btn-wrapper">
+          <button onclick="updateWheel()">🎯 Cập nhật danh sách</button>
+        </div>
+      </div>
+
+      <div class="results-area">
+        <strong>Kết quả trúng:</strong>
+        <ul id="resultsList"></ul>
+      </div>
+
+      <div class="footer">
+        <span>Phiên bản 371 <span class="new-label">New!</span></span>
+        <a href="#">Changelog</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Âm thanh -->
+  <audio id="tick" src="Sounds/mixkit-conference-audience-clapping-strongly-476.wav"></audio>
+  <audio id="win" src="Sounds/mixkit-conference-audience-clapping-strongly-476.wav"></audio>
+
+  <!-- Giá trị trúng -->
+  <input type="hidden" id="target" value="Yến Nhi" />
+
+  <script src="script.js"></script>
+</body>
+</html>
